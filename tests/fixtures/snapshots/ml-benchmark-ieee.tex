@@ -1,0 +1,16 @@
+% Required packages: \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\caption{Experimental results summary.}
+\label{tab:results}
+\begin{tabular}{llrrrl}
+\toprule
+Model & Dataset & Accuracy ($\uparrow$) & F1 ($\uparrow$) & Error ($\downarrow$) & Notes \\
+\midrule
+Proposed & ImageNet-1K & \textbf{94.23 $\pm$ 0.41} & \textbf{92.8 $\pm$ 0.6} & 0.057 $\pm$ 0.004 & ViT-L, fine-tuned with augmentation \\
+Baseline A & ImageNet-1K & 91.70 $\pm$ 0.52 & 90.1 $\pm$ 0.7 & 0.083 $\pm$ 0.006 & ResNet-50, standard recipe \\
+Baseline B & ImageNet-1K & 91.70 $\pm$ 0.52 & 90.1 $\pm$ 0.7 & 0.083 $\pm$ 0.006 & Tie on all reported metrics \\
+Robust model & ImageNet-C & -1.25 $\pm$ 0.08 & 78.4 $\pm$ 1.1 & \textbf{-0.42 $\pm$ 0.03} & Negative change vs. clean set \\
+\bottomrule
+\end{tabular}
+\end{table}

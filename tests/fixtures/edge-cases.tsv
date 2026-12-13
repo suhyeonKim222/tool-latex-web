@@ -1,0 +1,6 @@
+Method	Quoted label	Score (↑)	Latency (↓)	Comment
+Alpha	"Smith, Jones, and Lee"	0.95	-1.20	"Best score, tied"
+Beta	"Quoted	label with tab"	0.95	-1.20	"Tie for best; includes an embedded tab"
+Gamma	Plain	-0.25	3.50	Negative score
+Delta	"Contains ""quoted"" text"	N/A		Missing score and latency
+Short row	Only two fields

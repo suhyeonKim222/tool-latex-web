@@ -140,10 +140,12 @@ tool-latex-web/
      - `ieee`: `\begin{table}[t]` (or `table*` when `twoColumn: true`), `\centering`, `\caption{...}` above `\begin{tabular}`, `\label{tab:...}`, `\toprule` / `\midrule` / `\bottomrule`.
      - `nature`: `\begin{table}[htbp]`, `\centering`, `\caption{\textbf{...}}` above `\begin{tabular}`, `\label{tab:...}`, clean `booktabs` rules and optional footnote comment.
      - `minimal`: bare `\begin{tabular}{...} ... \end{tabular}` with `booktabs` rules.
-   - **Alignment & `siunitx` Mode**:
+   - **Formatting Rules (`mean ± sd`, Bold & Underline)**:
+     - Standard mode (`useSiunitx: false`): renders `mean ± sd` cells as `<mean> $\pm$ <sd>` (and `<mean> $\pm$ <sd>\%` when percentage). Best-value highlighting wraps the formatted cell with `\textbf{...}` (e.g., `\textbf{94.23 $\pm$ 0.41}` or `\textbf{98.2\%}`), and optional second-best highlighting wraps with `\underline{...}`.
+     - `siunitx` mode (`useSiunitx: true`): generates `S[table-format=<int>.<dec>]` (or `S[table-format=<int>.<dec>(<sd>)]` when `±` cells exist, emitting `mean \pm sd` inside `S` columns), wraps column headers and non-numeric cells in `{...}`, and applies `\bfseries ` prefix inside `S` columns (compatible with `\sisetup{detect-weight=true, mode=text, separate-uncertainty=true}`).
+   - **Alignment**:
      - Standard mode: `l` for predominantly text columns, `r` for predominantly numeric columns (configurable text/numeric alignment).
-     - `siunitx` mode (`useSiunitx: true`): generates `S[table-format=<int>.<dec>]` (or `S[table-format=<int>.<dec>(<sd>)]` / `separate-uncertainty=true` note when `±` cells exist), wraps column headers and non-numeric cells in `{...}`, and applies `\bfseries` (or `\textbf{}` outside `S` columns) compatibly with `\sisetup{detect-weight=true, mode=text}`.
-   - **Preamble Hint**: Optionally includes a leading LaTeX comment block (`% Required packages: \usepackage{booktabs}` + `\usepackage{siunitx}` when enabled).
+   - **Preamble Hint**: Optionally includes a leading LaTeX comment block (`% Required packages: \usepackage{booktabs}` + `\usepackage{siunitx}` and `\sisetup{...}` hint when `siunitx` is enabled).
 
 ### 4.2 Pure Core Engine B: BibTeX Cleaner & Formatter (`src/core/`)
 1. **Balanced-Brace Parser (`bibtex-parser.js`)**:
@@ -171,7 +173,18 @@ tool-latex-web/
    - **Missing Required Fields Linter**:
      - Checks required fields per standard BibTeX entry type (`article`, `inproceedings`/`conference`, `book`, `incollection`, `phdthesis`, `mastersthesis`, `techreport`, `misc`, `unpublished`) and emits actionable warnings referencing the standardized citation key.
 
-### 4.3 Interactive Web UI & Funnel (`index.html`, `assets/styles.css`, `src/app.js`)
+### 4.3 Module API Contracts (`src/core/index.js`)
+All pure engine functions are synchronous, deterministic, side-effect free, and return structured diagnostics (`{ level: 'info' | 'warning' | 'error', code: string, message: string, line?: number, key?: string }`):
+- `escapeLatex(text)` → `string`; `protectBibtexValue(value)` → `string` (`latex-escape.js`).
+- `detectDelimiter(rawText)` → `',' | '\t' | ';'`; `parseCsv(rawText, { delimiter?: 'auto' | ',' | '\t' | ';' })` → `{ rows: string[][], delimiter: string, warnings: Diagnostic[] }` (`csv-parser.js`).
+- `parseNumericCell(rawCell)` → `{ kind: 'number' | 'uncertainty' | 'text', value: number | null, sd: number | null, suffix: string, raw: string }`; `formatNumericCell(parsed, decimals)` → `string`; `computeColumnExtrema(matrix, headers, options)` → `Array<ColumnExtremum>` (`numeric-cell.js`).
+- `convertCsvToBooktabs(rawCsv, options?)` → `{ output: string, stats: { rows: number, cols: number, delimiter: string, boldedCells: number }, warnings: Diagnostic[] }` (`booktabs-generator.js`).
+  - Default options: `{ style: 'ieee', delimiter: 'auto', decimals: 'keep', highlightMode: 'auto', underlineSecondBest: false, useSiunitx: false, twoColumn: false, escapeLatex: true, caption: 'Experimental results summary.', label: 'tab:results', includePreambleComment: true, columnDirections: {} }`.
+- `parseBibtex(rawBib)` → `{ entries: BibEntry[], passthrough: BibSpecialBlock[], warnings: Diagnostic[] }` (`bibtex-parser.js`).
+- `cleanBibtex(rawBib, options?)` → `{ output: string, stats: { inputEntries: number, outputEntries: number, duplicatesRemoved: number, keysRenamed: number, missingFieldWarnings: number }, warnings: Diagnostic[], keyMap: Array<{ from: string, to: string }> }` (`bibtex-cleaner.js`).
+  - Default options: `{ deduplicate: true, keyStyle: 'pascal', sortBy: 'year-desc', protectSpecialChars: true, removeAbstract: false, removeUrl: false, preserveComments: false }`.
+
+### 4.4 Interactive Web UI & Funnel (`index.html`, `assets/styles.css`, `src/app.js`)
 - **Header**: Brand title ("QuickTeX Web"), concise tagline, and prominent local-privacy badge ("100% Client-Side • Zero Uploads").
 - **Mode Switcher**: Accessible ARIA tablist switching between **CSV/TSV → LaTeX Table** and **BibTeX Cleaner**.
 - **Options Bar**: Context-sensitive controls per tab (style preset, delimiter, decimals, best-value bolding, `siunitx`, two-column `table*`, caption/label inputs for CSV; dedup toggle, key style, sort order, special-char protection, remove-abstract/url options for BibTeX).

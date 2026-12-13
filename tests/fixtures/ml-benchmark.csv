@@ -1,0 +1,5 @@
+Model,Dataset,Accuracy (↑),F1 (↑),Error (↓),Notes
+Proposed,ImageNet-1K,94.23 ± 0.41,92.8 ± 0.6,0.057 ± 0.004,"ViT-L, fine-tuned with augmentation"
+Baseline A,ImageNet-1K,91.70 ± 0.52,90.1 ± 0.7,0.083 ± 0.006,"ResNet-50, standard recipe"
+Baseline B,ImageNet-1K,91.70 ± 0.52,90.1 ± 0.7,0.083 ± 0.006,"Tie on all reported metrics"
+Robust model,ImageNet-C,-1.25 ± 0.08,78.4 ± 1.1,-0.42 ± 0.03,"Negative change vs. clean set"

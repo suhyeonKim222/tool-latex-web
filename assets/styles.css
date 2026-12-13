@@ -33,13 +33,11 @@
 }
 
 html {
-  min-width: 320px;
   min-height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background: var(--canvas);
@@ -100,6 +98,19 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0.5rem auto auto 0.5rem;
+  border-radius: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--paper);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
 }
 
 ::selection {
@@ -186,7 +197,6 @@ a:hover {
 }
 
 .workspace {
-  overflow: clip;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
@@ -233,6 +243,10 @@ a:hover {
   background: var(--accent-soft);
 }
 
+[role="tab"]:focus-visible {
+  outline-offset: -3px;
+}
+
 [role="tab"][aria-selected="true"] {
   border-bottom-color: var(--accent);
   background: #f0f8f5;
@@ -252,6 +266,11 @@ a:hover {
   color: #334a55;
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+.option-field > :is(input, select) {
+  min-width: 0;
+  width: 100%;
 }
 
 .field input,
@@ -313,6 +332,7 @@ input[type="radio"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-bottom: 0.7rem;
 }
@@ -398,6 +418,16 @@ pre {
   color: #123d39;
 }
 
+.drop-zone input[type="file"] {
+  width: 100%;
+  max-width: 24rem;
+  min-width: 0;
+}
+
+.drop-zone ::file-selector-button {
+  font: inherit;
+}
+
 .primary-button,
 button.primary {
   border-color: var(--accent);
@@ -436,11 +466,22 @@ button.primary:hover {
   list-style: none;
 }
 
+.diagnostics-summary {
+  margin: 0 0 0.5rem;
+}
+
+.diagnostics-summary:empty,
+.input-stats:empty,
+.status-message:empty {
+  margin: 0;
+}
+
 .diagnostic,
 .diagnostic-badge {
   display: inline-flex;
   align-items: baseline;
   gap: 0.4rem;
+  overflow-wrap: anywhere;
   border: 1px solid #87999c;
   border-radius: 0.4rem;
   padding: 0.32rem 0.55rem;
@@ -511,6 +552,100 @@ button.primary:hover {
   color: #3b5655;
 }
 
+.learning-section {
+  max-width: 68rem;
+  margin: 2rem auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.15rem, 3vw, 2rem);
+  background: var(--paper);
+  box-shadow: 0 6px 22px rgb(21 47 57 / 5%);
+}
+
+.learning-intro {
+  max-width: 52rem;
+  margin-bottom: 1.2rem;
+}
+
+.learning-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.learning-intro > p:last-child,
+.guide-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.guide-steps {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.guide-steps li {
+  padding-left: 0.25rem;
+}
+
+.guide-steps li::marker {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.learning-section code {
+  overflow-wrap: anywhere;
+  border: 1px solid #d6e0df;
+  border-radius: 0.25rem;
+  padding: 0.08rem 0.28rem;
+  background: #f2f6f5;
+  font-size: 0.9em;
+}
+
+.guide-note {
+  margin-top: 1rem;
+  border-left: 3px solid #76a99b;
+  padding-left: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.faq-section {
+  padding-bottom: 1rem;
+}
+
+.faq-item {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item summary {
+  padding: 0.9rem 0;
+  color: #173d3a;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.faq-item summary:focus-visible {
+  border-radius: 0.25rem;
+}
+
+.faq-item p {
+  max-width: 58rem;
+  margin: -0.25rem 0 1rem;
+  color: var(--muted);
+}
+
 .site-footer {
   padding-block: 1.5rem 2rem;
   color: var(--muted);
@@ -551,6 +686,19 @@ button.primary:hover {
     padding: 0.8rem;
   }
 
+  button,
+  .option-field > :is(input, select),
+  .option-check,
+  .drop-zone ::file-selector-button {
+    min-height: 2.75rem;
+  }
+
+  .option-field > :is(input, select),
+  .editor,
+  .drop-zone input[type="file"] {
+    font-size: 1rem;
+  }
+
   textarea,
   .editor,
   .code-editor,
@@ -580,6 +728,18 @@ button.primary:hover {
   .option-field {
     min-width: min(100%, 8rem);
     flex: 1 1 8rem;
+  }
+
+  .tab-list > [role="tab"],
+  :is(.input-actions, .output-actions) > button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .input-actions,
+  .output-actions {
+    width: 100%;
   }
 
   .pane-header,

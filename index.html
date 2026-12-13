@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert CSV and TSV data into IEEE and Nature LaTeX booktabs tables, or clean Google Scholar BibTeX for Overleaf. Private, free, and entirely in your browser.">
+  <link rel="canonical" href="https://suhyeonkim222.github.io/tool-latex-web/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QuickTeX Web — LaTeX Tables and BibTeX Cleaner">
+  <meta property="og:description" content="Create publication-ready booktabs tables from CSV and clean BibTeX references locally in your browser.">
+  <meta property="og:url" content="https://suhyeonkim222.github.io/tool-latex-web/">
+  <meta property="og:site_name" content="QuickTeX Web">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="QuickTeX Web — LaTeX Tables and BibTeX Cleaner">
+  <meta name="twitter:description" content="Convert CSV to publication-ready LaTeX tables and clean BibTeX. Free and private in your browser.">
+  <title>QuickTeX Web — LaTeX Tables and BibTeX Cleaner</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "QuickTeX Web",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "A free, browser-based tool that converts CSV and TSV data to LaTeX booktabs tables and cleans BibTeX references locally.",
+          "url": "https://suhyeonkim222.github.io/tool-latex-web/",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are my CSV and BibTeX files uploaded?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. QuickTeX Web processes pasted text and selected files locally in your browser. It does not upload your research data." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use the generated table in an IEEE paper?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose the IEEE style to generate a LaTeX table with booktabs rules. Enable the two-column option for a table* layout when needed." }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I use cleaned BibTeX in Overleaf?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Copy the cleaned bibliography or download it as a .bib file, add it to your Overleaf project, and cite its standardized keys from your LaTeX document." }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="45" height="45">
+        <div>
+          <h1>QuickTeX Web</h1>
+          <p class="tagline">Build LaTeX booktabs tables and clean BibTeX references.</p>
+        </div>
+      </div>
+      <span class="privacy-badge">100% Client-Side • Zero Uploads</span>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <div class="workspace">
+        <div class="tab-list" role="tablist" aria-label="Conversion mode">
+          <button type="button" id="csv-tab" role="tab" aria-selected="true" aria-controls="csv-panel">
+            CSV/TSV Table
+          </button>
+          <button type="button" id="bibtex-tab" role="tab" aria-selected="false" aria-controls="bibtex-panel" tabindex="-1">
+            BibTeX Cleaner
+          </button>
+        </div>
+
+        <div id="csv-panel" role="tabpanel" aria-labelledby="csv-tab">
+          <div class="options-bar" role="group" aria-label="Table options">
+            <label class="option-field">
+              Table style
+              <select name="style">
+                <option value="ieee">IEEE</option>
+                <option value="nature">Nature</option>
+                <option value="minimal">Minimal</option>
+              </select>
+            </label>
+            <label class="option-field">
+              Delimiter
+              <select name="delimiter">
+                <option value="auto">Auto-detect</option>
+                <option value=",">Comma</option>
+                <option value="&#9;">Tab</option>
+                <option value=";">Semicolon</option>
+              </select>
+            </label>
+            <label class="option-field">
+              Decimal places
+              <select name="decimals">
+                <option value="keep">Keep original</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </label>
+            <label class="option-field">
+              Bold best values
+              <select name="highlightMode">
+                <option value="auto">Auto by column</option>
+                <option value="max">Highest</option>
+                <option value="min">Lowest</option>
+                <option value="none">Off</option>
+              </select>
+            </label>
+            <label class="option-field">
+              Caption
+              <input type="text" name="caption" value="Experimental results summary.">
+            </label>
+            <label class="option-field">
+              LaTeX label
+              <input type="text" name="label" value="tab:results" spellcheck="false" autocapitalize="off">
+            </label>
+            <label class="option-check">
+              <input type="checkbox" name="useSiunitx"> Align decimals with siunitx
+            </label>
+            <label class="option-check">
+              <input type="checkbox" name="twoColumn"> Two-column IEEE table
+            </label>
+          </div>
+
+          <div class="split-pane">
+            <section class="pane" aria-labelledby="csv-input-heading">
+              <div class="pane-header">
+                <h2 id="csv-input-heading">CSV/TSV input</h2>
+                <div class="input-actions">
+                  <button type="button" id="csv-sample">Load Sample</button>
+                  <button type="button" id="csv-clear">Clear</button>
+                </div>
+              </div>
+              <textarea id="csv-input" class="editor" aria-labelledby="csv-input-heading" placeholder="Paste CSV or TSV data" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+              <div id="csv-drop-zone" class="drop-zone">
+                <label for="csv-file">Choose a CSV/TSV file</label>
+                <span id="csv-file-help">You can also drop a .csv, .tsv, or .txt file here.</span>
+                <input type="file" id="csv-file" aria-describedby="csv-file-help" accept=".csv,.tsv,.txt">
+              </div>
+              <p id="csv-stats" class="input-stats"></p>
+              <p id="csv-input-status" class="status-message" role="status" aria-atomic="true"></p>
+            </section>
+
+            <section class="pane" aria-labelledby="csv-output-heading">
+              <div class="pane-header">
+                <h2 id="csv-output-heading">LaTeX output</h2>
+                <div class="output-actions">
+                  <button type="button" id="csv-copy" class="primary-button" disabled>Copy LaTeX</button>
+                  <button type="button" id="csv-download" disabled>Download .tex</button>
+                </div>
+              </div>
+              <textarea id="csv-output" class="editor" aria-labelledby="csv-output-heading" readonly spellcheck="false"></textarea>
+              <p id="csv-status" class="status-message" role="status" aria-atomic="true"></p>
+              <section class="diagnostics-panel" aria-labelledby="csv-diagnostics-heading">
+                <h3 id="csv-diagnostics-heading">Diagnostics</h3>
+                <p id="csv-diagnostics-summary" class="diagnostics-summary" role="status" aria-atomic="true"></p>
+                <ul id="csv-diagnostics" class="diagnostics-list" role="list"></ul>
+              </section>
+            </section>
+          </div>
+        </div>
+
+        <div id="bibtex-panel" role="tabpanel" aria-labelledby="bibtex-tab" hidden>
+          <div class="options-bar" role="group" aria-label="BibTeX options">
+            <label class="option-field">
+              Citation keys
+              <select name="keyStyle">
+                <option value="pascal">AuthorYearFirstword</option>
+                <option value="lower">authoryearfirstword</option>
+                <option value="keep">Keep original</option>
+              </select>
+            </label>
+            <label class="option-field">
+              Sort order
+              <select name="sortBy">
+                <option value="year-desc">Newest first</option>
+                <option value="year-asc">Oldest first</option>
+                <option value="author-asc">Author (A–Z)</option>
+                <option value="key-asc">Citation key (A–Z)</option>
+                <option value="original">Keep original order</option>
+              </select>
+            </label>
+            <label class="option-check">
+              <input type="checkbox" name="deduplicate" checked> Remove duplicates
+            </label>
+            <label class="option-check">
+              <input type="checkbox" name="protectSpecialChars" checked> Protect special characters
+            </label>
+            <label class="option-check">
+              <input type="checkbox" name="removeAbstract"> Remove abstracts
+            </label>
+            <label class="option-check">
+              <input type="checkbox" name="removeUrl"> Remove URLs
+            </label>
+          </div>
+
+          <div class="split-pane">
+            <section class="pane" aria-labelledby="bibtex-input-heading">
+              <div class="pane-header">
+                <h2 id="bibtex-input-heading">BibTeX input</h2>
+                <div class="input-actions">
+                  <button type="button" id="bibtex-sample">Load Sample</button>
+                  <button type="button" id="bibtex-clear">Clear</button>
+                </div>
+              </div>
+              <textarea id="bibtex-input" class="editor" aria-labelledby="bibtex-input-heading" placeholder="Paste BibTeX entries" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+              <div id="bibtex-drop-zone" class="drop-zone">
+                <label for="bibtex-file">Choose a BibTeX file</label>
+                <span id="bibtex-file-help">You can also drop a .bib or .txt file here.</span>
+                <input type="file" id="bibtex-file" aria-describedby="bibtex-file-help" accept=".bib,.txt">
+              </div>
+              <p id="bibtex-stats" class="input-stats"></p>
+              <p id="bibtex-input-status" class="status-message" role="status" aria-atomic="true"></p>
+            </section>
+
+            <section class="pane" aria-labelledby="bibtex-output-heading">
+              <div class="pane-header">
+                <h2 id="bibtex-output-heading">BibTeX output</h2>
+                <div class="output-actions">
+                  <button type="button" id="bibtex-copy" class="primary-button" disabled>Copy BibTeX</button>
+                  <button type="button" id="bibtex-download" disabled>Download .bib</button>
+                </div>
+              </div>
+              <textarea id="bibtex-output" class="editor" aria-labelledby="bibtex-output-heading" readonly spellcheck="false"></textarea>
+              <p id="bibtex-status" class="status-message" role="status" aria-atomic="true"></p>
+              <section class="diagnostics-panel" aria-labelledby="bibtex-diagnostics-heading">
+                <h3 id="bibtex-diagnostics-heading">Diagnostics</h3>
+                <p id="bibtex-diagnostics-summary" class="diagnostics-summary" role="status" aria-atomic="true"></p>
+                <ul id="bibtex-diagnostics" class="diagnostics-list" role="list"></ul>
+              </section>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <aside class="funnel-card" aria-labelledby="kit-heading">
+        <div>
+          <h2 id="kit-heading">Figures and manuscript templates</h2>
+          <p>Create publication-ready vector plots with Python and start an IEEE or Nature manuscript in Overleaf.</p>
+        </div>
+        <a href="https://suhyeonkim222.github.io/kit-latex-python/" target="_blank" rel="noopener noreferrer">Explore kit-latex-python</a>
+      </aside>
+
+      <section class="learning-section" aria-labelledby="pandas-guide-heading">
+        <div class="learning-intro">
+          <p class="eyebrow">From analysis to manuscript</p>
+          <h2 id="pandas-guide-heading">How to convert a Pandas CSV to an IEEE booktabs LaTeX table</h2>
+          <p>Export a results DataFrame as CSV, then turn it into a polished table without hand-escaping values or formatting rules.</p>
+        </div>
+        <ol class="guide-steps">
+          <li><strong>Export your DataFrame.</strong> In Python, use <code>results.to_csv("results.csv", index=False)</code> so the row index does not become an unintended table column.</li>
+          <li><strong>Load the CSV here.</strong> Paste the contents into the CSV/TSV input, or select the exported file. The first row is treated as column headings.</li>
+          <li><strong>Choose IEEE and tune the output.</strong> Select the IEEE style, set decimal places if useful, and choose whether the best values should be bold. Use siunitx alignment when your LaTeX preamble includes that package.</li>
+          <li><strong>Copy or download the table.</strong> Add the generated code to your paper and include <code>\usepackage{booktabs}</code> in the LaTeX preamble. Check the caption, label, and table placement in your manuscript.</li>
+        </ol>
+        <p class="guide-note">QuickTeX escapes common LaTeX special characters by default. Review the generated values and confirm they match your analysis before submission.</p>
+      </section>
+
+      <section class="learning-section" aria-labelledby="bibtex-guide-heading">
+        <div class="learning-intro">
+          <p class="eyebrow">A cleaner bibliography workflow</p>
+          <h2 id="bibtex-guide-heading">Clean Google Scholar BibTeX for Overleaf</h2>
+          <p>Google Scholar exports can include inconsistent citation keys, duplicate records, and characters that need protection in LaTeX.</p>
+        </div>
+        <ol class="guide-steps">
+          <li><strong>Copy the citation entries.</strong> In Google Scholar, use the citation action, select BibTeX, and copy the entry text into the BibTeX Cleaner input.</li>
+          <li><strong>Choose cleanup options.</strong> Keep duplicate removal and special-character protection enabled for a typical bibliography. Select a key style and sort order that suit your project.</li>
+          <li><strong>Review diagnostics.</strong> Check duplicate and missing-field messages. Confirm titles, author names, DOI values, and any protected capitalization against the original sources.</li>
+          <li><strong>Move the result into Overleaf.</strong> Copy the cleaned text or download the <code>.bib</code> file, add it to the Overleaf project, and cite the displayed citation keys.</li>
+        </ol>
+        <p class="guide-note">The cleaner formats and checks text; it does not verify publication metadata. Keep a copy of the original export while reviewing changes.</p>
+      </section>
+
+      <section class="learning-section faq-section" aria-labelledby="faq-heading">
+        <div class="learning-intro">
+          <p class="eyebrow">Quick answers</p>
+          <h2 id="faq-heading">Frequently asked questions</h2>
+        </div>
+        <details class="faq-item">
+          <summary>Are my CSV and BibTeX files uploaded?</summary>
+          <p>No. QuickTeX Web processes pasted text and selected files locally in your browser. It does not upload your research data.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use the generated table in an IEEE paper?</summary>
+          <p>Yes. Choose the IEEE style to generate a LaTeX table with booktabs rules. Enable the two-column option for a <code>table*</code> layout when needed.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I use cleaned BibTeX in Overleaf?</summary>
+          <p>Copy the cleaned bibliography or download it as a <code>.bib</code> file, add it to your Overleaf project, and cite its standardized keys from your LaTeX document.</p>
+        </details>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
