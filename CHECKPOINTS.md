@@ -61,3 +61,50 @@
   1. [ ] Git 스냅샷 비교: `git -C /Users/suhyeonkim/AI_task/tool-latex-web show --stat checkpoint/tool-latex-web-phase-2-20261213-0306`
   2. [ ] 단위 테스트 빠른 검증: `cd /Users/suhyeonkim/AI_task/tool-latex-web && pytest`
   3. [ ] 진행 상태 및 리뷰 로그 확인: `/Users/suhyeonkim/AI_task/tool-latex-web/STATE.md` · `/Users/suhyeonkim/AI_task/tool-latex-web/REVIEW.md`
+
+---
+
+## Phase 3: SEO Content, Accessibility, Smoke Tests & GitHub Pages Docs 완료 체크포인트
+
+- **완료 시각 (America/Lima)**: `2026-12-13T03:23:07-05:00`
+- **Git 태그**: `checkpoint/tool-latex-web-phase-3-20261213-0323`
+- **해당 Phase 완료 태스크 (`5개`)**:
+  - [x] Add SEO metadata (description, canonical, Open Graph, Twitter Card), embedded JSON-LD structured data (SoftwareApplication and FAQPage), and practical educational sections ("How to convert a Pandas CSV to an IEEE booktabs LaTeX table", "Clean Google Scholar BibTeX for Overleaf", and FAQ) to index.html and style them in assets/styles.css.
+  - [x] Polish accessibility and responsive mobile UX across index.html, assets/styles.css, and src/app.js (ARIA live regions, accessible form labels, keyboard navigation, narrow-viewport layout) and extend tests/ui-smoke.test.mjs to validate JSON-LD JSON parsing, SEO tags, and accessibility attributes.
+  - [x] Extend scripts/verify_snapshots.py with strict zero-external-CDN, zero-network-API, and local HTTP 200 smoke checks across index.html, assets, and src modules, and verify both node --test tests/*.test.mjs and python3 scripts/verify_snapshots.py exit 0.
+  - [x] Write comprehensive README.md documenting features, privacy architecture, local preview commands, automated tests, GitHub Pages zero-config deployment, kit-latex-python ecosystem link, and the 2-minute human smoke check checklist.
+  - [x] Run final end-to-end verification suite (node --test tests/*.test.mjs and python3 scripts/verify_snapshots.py), verify git status hygiene, and record final Phase 3 release sign-off in REVIEW.md.
+- **해당 Phase 커밋 내역**:
+  - `e1048b0 review: record final Phase 3 release verification and sign-off`
+  - `ca5ad4a chore: commit verified Phase 1-3 release files from prior blocked runs`
+  - `7ae8e85 Record Phase 3 recheck and missing release files`
+  - `0ca0be6 Record blocked Phase 3 release audit`
+  - `12db164 Document QuickTeX Web usage and deployment`
+  - `8ec09ae Verify static site privacy and local HTTP delivery`
+- **주요 생성/수정 파일**:
+  - `A .nojekyll`
+  - `A README.md`
+  - `M REVIEW.md`
+  - `M SPEC.md`
+  - `M STATE.md`
+  - `M TASKS.md`
+  - `M assets/styles.css`
+  - `A index.html`
+  - `A package.json`
+  - `A scripts/verify_snapshots.py`
+  - `A src/app.js`
+  - `A src/core/latex-escape.js`
+  - `A src/samples.js`
+  - `A tests/bibtex-cleaner.test.mjs`
+  - `A tests/csv-booktabs.test.mjs`
+  - `A tests/fixtures/edge-cases.tsv`
+  - `A tests/fixtures/messy-refs.bib`
+  - `A tests/fixtures/ml-benchmark.csv`
+  - `A tests/fixtures/snapshots/messy-refs-cleaned.bib`
+  - `A tests/fixtures/snapshots/ml-benchmark-ieee.tex`
+- **2분 수동 점검 체크리스트**:
+  1. [ ] Git 스냅샷 비교: `git -C /Users/suhyeonkim/AI_task/tool-latex-web show --stat checkpoint/tool-latex-web-phase-3-20261213-0323`
+  2. [ ] 단위 테스트 빠른 검증: `cd /Users/suhyeonkim/AI_task/tool-latex-web && pytest`
+  3. [ ] 정적 페이지/문서 시각 확인: `/Users/suhyeonkim/AI_task/tool-latex-web` 내 생성된 `.html` 또는 `docs/` 파일 열기
+  4. [ ] 기획·문서 정합성 점검: `/Users/suhyeonkim/AI_task/tool-latex-web/SPEC.md` 및 `README.md` 확인
+  5. [ ] 진행 상태 및 리뷰 로그 확인: `/Users/suhyeonkim/AI_task/tool-latex-web/STATE.md` · `/Users/suhyeonkim/AI_task/tool-latex-web/REVIEW.md`
