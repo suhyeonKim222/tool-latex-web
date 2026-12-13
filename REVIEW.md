@@ -5,7 +5,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1** | Pure CSV-to-Booktabs & BibTeX Cleaner Engines + Unit Tests | `PENDING` | Not yet run | Awaiting Phase 1 implementation |
 | **Phase 2** | Split-Pane Interactive Web App & Funnel Integration | `PASS` | 49/49 Node tests, snapshots, loopback HTTP, and Chrome smoke checks | Signed off against SPEC.md §5 |
-| **Phase 3** | SEO Content, Accessibility, Smoke Tests & GitHub Pages Docs | `PENDING` | Not yet run | Awaiting Phase 3 implementation |
+| **Phase 3** | SEO Content, Accessibility, Smoke Tests & GitHub Pages Docs | `BLOCKED` | 50/50 Node tests, three snapshots, secrets and privacy scans, and 13 HTTP 200 routes passed in the working tree | The committed tree lacks release files |
 
 ---
 
@@ -42,12 +42,19 @@ _Pending execution._
 ---
 
 ## Phase 3 Review Checklist (SEO, Accessibility, Docs & Release)
-- [ ] SEO meta tags, Open Graph/Twitter tags, and valid JSON-LD (`SoftwareApplication`, `FAQPage`) embedded in `index.html`.
-- [ ] Educational guides ("Pandas CSV to IEEE booktabs table", "Clean Google Scholar BibTeX for Overleaf") and FAQ published.
+- [x] SEO meta tags, Open Graph/Twitter tags, and valid JSON-LD (`SoftwareApplication`, `FAQPage`) embedded in `index.html`.
+- [x] Educational guides ("Pandas CSV to IEEE booktabs table", "Clean Google Scholar BibTeX for Overleaf") and FAQ published.
 - [ ] ARIA tablist, accessible form labels, keyboard navigation, and mobile responsive layout verified.
-- [ ] `README.md` includes local preview, test commands, GitHub Pages deployment steps, and 2-minute human smoke check guide.
-- [ ] `node --test tests/*.test.mjs` and `python3 scripts/verify_snapshots.py` (including HTTP 200 asset check, zero-CDN, zero-secrets) exit `0`.
+- [x] `README.md` includes local preview, test commands, GitHub Pages deployment steps, and 2-minute human smoke check guide.
+- [x] `node --test tests/*.test.mjs` and `python3 scripts/verify_snapshots.py` (including HTTP 200 asset check, zero-CDN, zero-secrets) exit `0`.
 - [ ] `git status` clean of temporary/untracked scratch files.
 
 ### Phase 3 Audit Log
-_Pending execution._
+**2026-12-13T08:18:57Z UTC audit — BLOCKED.** The automated checks passed in the working tree. The release gate remains open because the branch cannot reproduce those results from its committed files.
+
+| Criterion | Result |
+| :--- | :--- |
+| Node suite | `node --test tests/*.test.mjs` exited 0 with 50 passes and zero failures or skips. Coverage included quoted and ragged input, tied negative values, BibTeX duplicate recovery and required fields, SEO and JSON-LD, ARIA labels and keyboard tabs, the funnel link, and local-only assets. |
+| Python verifier | `python3 scripts/verify_snapshots.py` exited 0 with three matching snapshots, a passing secrets scan, a passing external resource and network API scan across 12 site files, and 13 local routes returning HTTP 200. |
+| Smoke checklist | `README.md` documents local preview, both test commands, static GitHub Pages deployment, and the two-minute checklist. Sample assertions verified `\toprule`, `\bottomrule`, three bolded table cells, removal of one duplicate BibTeX entry, and the exact toolkit link and attributes. The mobile CSS defines a one-column workspace at 760 px and below. Live mobile layout and external link navigation remain unverified in this audit. |
+| Git hygiene | The index was empty of staged changes and `git diff --check` passed. The starting worktree had three modified tracked files and 17 untracked project files, including `index.html`, `.nojekyll`, the module package marker, application modules, tests, and fixtures. The ignored `scripts/__pycache__/` is generated Python cache. Running the Python verifier on an archive of `12db164` exited 1 because `index.html` was missing. |

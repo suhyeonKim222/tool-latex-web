@@ -3,13 +3,13 @@
 project: tool-latex-web
 branch: auto/agent-work
 current_phase: 3
-current_status: ready
+current_status: BLOCKED
 completed_tasks: 19
 total_tasks: 20
 last_completed_task: [phase:3][tier:L1][role:docs] Write comprehensive README.md documenting features, privacy architecture, local preview commands, automated tests, GitHub Pages zero-config deployment, kit-latex-python ecosystem link, and the 2-minute human smoke check checklist.
 next_task: - [ ] [phase:3][tier:L2][role:review] Run final end-to-end verification suite (node --test tests/*.test.mjs and python3 scripts/verify_snapshots.py), verify git status hygiene, and record final Phase 3 release sign-off in REVIEW.md.
-last_verified_command: node --test tests/*.test.mjs (50 passed), python3 scripts/verify_snapshots.py (3 snapshots, secrets scan, 12 files scanned for privacy, 13 HTTP 200 routes), git diff --check
-last_updated_utc: 2026-12-13T08:15:57Z
+last_verified_command: node --test tests/*.test.mjs (50 passed); python3 scripts/verify_snapshots.py (3 snapshots, secrets and privacy scans, 13 HTTP 200 routes); git diff --check (passed)
+last_updated_utc: 2026-12-13T08:18:57Z
 
 ## Status Notes
 - Planning phase completed (`SPEC.md`, `TASKS.md`, `AGENTS.md`, `STATE.md`, `REVIEW.md` created).
@@ -46,3 +46,4 @@ last_updated_utc: 2026-12-13T08:15:57Z
 - Accessibility task commit blocked at 2026-12-13T08:12:00Z. Git could not create `.git/index.lock` in the read-only metadata directory (`Operation not permitted`). The verified changes remain in the working tree on `auto/agent-work`.
 - Phase 3 smoke verifier passed at 2026-12-13T08:14:40Z. All 50 Node tests, three snapshots, the secrets scan, and the static scan of 12 site files passed. All 13 local routes returned HTTP 200 with matching contents. Nine isolated rejection probes passed for external resources, forbidden network APIs, and missing local imports. The HTTP check ran with sandbox approval for loopback access.
 - README documentation verified at 2026-12-13T08:15:57Z. `node --test tests/*.test.mjs` passed all 50 tests; `python3 scripts/verify_snapshots.py` passed all three snapshots, secrets and privacy scans, and all 13 local HTTP 200 routes (loopback approval used). `git diff --check` passed. The Phase 3 final review remains next.
+- Phase 3 release review blocked at 2026-12-13T08:18:57Z. Both suites passed in the working tree. Release inputs and tests are absent from the committed tree. The verifier on an archive of `12db164` failed because `index.html` was missing. The final review task remains open until the branch contains the required release files and verification passes against them.
