@@ -58,3 +58,9 @@ _Pending execution._
 | Python verifier | `python3 scripts/verify_snapshots.py` exited 0 with three matching snapshots, a passing secrets scan, a passing external resource and network API scan across 12 site files, and 13 local routes returning HTTP 200. |
 | Smoke checklist | `README.md` documents local preview, both test commands, static GitHub Pages deployment, and the two-minute checklist. Sample assertions verified `\toprule`, `\bottomrule`, three bolded table cells, removal of one duplicate BibTeX entry, and the exact toolkit link and attributes. The mobile CSS defines a one-column workspace at 760 px and below. Live mobile layout and external link navigation remain unverified in this audit. |
 | Git hygiene | The index was empty of staged changes and `git diff --check` passed. The starting worktree had three modified tracked files and 17 untracked project files, including `index.html`, `.nojekyll`, the module package marker, application modules, tests, and fixtures. The ignored `scripts/__pycache__/` is generated Python cache. Running the Python verifier on an archive of `12db164` exited 1 because `index.html` was missing. |
+
+**2026-12-13T08:20:11Z release recheck — BLOCKED.** Sign-off remains pending.
+
+- `node --test tests/*.test.mjs` passed 50 tests with zero failures or skips, including quoted newlines, tied negative means, malformed BibTeX recovery, SEO metadata and keyboard navigation.
+- `python3 scripts/verify_snapshots.py` passed with loopback access. All three snapshots matched, the secrets scan and 12-file privacy scan passed, and all 13 routes returned HTTP 200.
+- `git diff --check` passed and the index was clean. The same three modified files and 17 untracked project files remained. An archive of `0ca0be6` contained no tests, and the verifier exited 1 with `index.html: expected a local project file`. A checkout cannot reproduce the working-tree results.
