@@ -3,21 +3,29 @@
 ## Release Gate Summary
 | Phase | Scope | Status | Automated Verification | Reviewer Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1** | Pure CSV-to-Booktabs & BibTeX Cleaner Engines + Unit Tests | `PENDING` | Not yet run | Awaiting Phase 1 implementation |
+| **Phase 1** | Pure CSV-to-Booktabs & BibTeX Cleaner Engines + Unit Tests | `PASS` | 44/44 Node tests and Python snapshot and secrets checks | Signed off against SPEC.md §5 |
 | **Phase 2** | Split-Pane Interactive Web App & Funnel Integration | `PASS` | 49/49 Node tests, snapshots, loopback HTTP, and Chrome smoke checks | Signed off against SPEC.md §5 |
-| **Phase 3** | SEO Content, Accessibility, Smoke Tests & GitHub Pages Docs | `BLOCKED` | 50/50 Node tests, three snapshots, secrets and privacy scans, and 13 HTTP 200 routes passed in the working tree | The committed tree lacks release files |
+| **Phase 3** | SEO Content, Accessibility, Smoke Tests & GitHub Pages Docs | `PASS` | 50/50 Node tests, Python verifier (snapshots, secrets, privacy, 13 HTTP 200 routes), archive reproducibility & Chrome desktop/mobile check | Final release signed off against SPEC.md §5 |
 
 ---
 
 ## Phase 1 Review Checklist (Pure Core Engines & Tests)
-- [ ] Zero-dependency `package.json` (`"type": "module"`) and `.nojekyll` verified.
-- [ ] `src/core/` modules have zero DOM/browser global dependencies and zero external imports.
-- [ ] `node --test tests/*.test.mjs` passes 100% with `>= 25` distinct tests.
-- [ ] Edge cases verified: quoted commas/tabs/newlines, `mean ± sd` / `+/-`, negative numbers, tied extrema, LaTeX special-character escaping, `siunitx` alignment/headers, nested BibTeX braces, DOI/title deduplication, `AuthorYearFirstword` key collisions, and missing required fields warnings.
-- [ ] `python3 scripts/verify_snapshots.py` exits `0` (golden snapshots match & zero secrets detected).
+- [x] Zero-dependency `package.json` (`"type": "module"`) and `.nojekyll` verified.
+- [x] `src/core/` modules have zero DOM/browser global dependencies and zero external imports.
+- [x] `node --test tests/*.test.mjs` passes 100% with `>= 25` distinct tests.
+- [x] Edge cases verified: quoted commas/tabs/newlines, `mean ± sd` / `+/-`, negative numbers, tied extrema, LaTeX special-character escaping, `siunitx` alignment/headers, nested BibTeX braces, DOI/title deduplication, `AuthorYearFirstword` key collisions, and missing required fields warnings.
+- [x] `python3 scripts/verify_snapshots.py` exits `0` (golden snapshots match & zero secrets detected).
 
 ### Phase 1 Audit Log
-_Pending execution._
+**2026-12-13T07:53:08Z UTC audit — PASS.** All three Phase 1 verification criteria in SPEC.md §5 passed.
+
+| Criterion | Result |
+| :--- | :--- |
+| Node test threshold | `node --test tests/latex-escape.test.mjs tests/csv-booktabs.test.mjs tests/bibtex-cleaner.test.mjs tests/snapshots.test.mjs` and `node --test tests/*.test.mjs` each exited 0 with 44 passes, 0 failures, and 0 skips. The 44 tests are 41 unit tests and 3 snapshot regressions. |
+| Required edge cases | CSV tests cover quoted commas, tabs, and newlines, negative values, and tied best-value bolding. Numeric tests cover `±`, `+/-`, and `+-`. LaTeX assertions cover all specified special characters, braced `siunitx` headers, and `S` column alignment formats. BibTeX tests cover nested braces, DOI and title deduplication, `AuthorYearFirstword` key collisions, and missing-field diagnostics. |
+| Golden snapshots and secrets | `python3 scripts/verify_snapshots.py` exited 0. Both LaTeX table snapshots and the cleaned BibTeX snapshot matched, and the secrets scan passed. |
+
+The audit confirmed the ESM package marker, zero dependencies, absence of `node_modules`, and the presence of `.nojekyll`. All seven core modules use local ES module imports and exports and have no DOM or network API dependencies. Node syntax checks passed for all source and test modules, and Python parsed the verifier successfully.
 
 ---
 
@@ -44,10 +52,10 @@ _Pending execution._
 ## Phase 3 Review Checklist (SEO, Accessibility, Docs & Release)
 - [x] SEO meta tags, Open Graph/Twitter tags, and valid JSON-LD (`SoftwareApplication`, `FAQPage`) embedded in `index.html`.
 - [x] Educational guides ("Pandas CSV to IEEE booktabs table", "Clean Google Scholar BibTeX for Overleaf") and FAQ published.
-- [ ] ARIA tablist, accessible form labels, keyboard navigation, and mobile responsive layout verified.
+- [x] ARIA tablist, accessible form labels, keyboard navigation, and mobile responsive layout verified.
 - [x] `README.md` includes local preview, test commands, GitHub Pages deployment steps, and 2-minute human smoke check guide.
 - [x] `node --test tests/*.test.mjs` and `python3 scripts/verify_snapshots.py` (including HTTP 200 asset check, zero-CDN, zero-secrets) exit `0`.
-- [ ] `git status` clean of temporary/untracked scratch files.
+- [x] `git status` clean of temporary/untracked scratch files.
 
 ### Phase 3 Audit Log
 **2026-12-13T08:18:57Z UTC audit — BLOCKED.** The automated checks passed in the working tree. The release gate remains open because the branch cannot reproduce those results from its committed files.
@@ -64,3 +72,14 @@ _Pending execution._
 - `node --test tests/*.test.mjs` passed 50 tests with zero failures or skips, including quoted newlines, tied negative means, malformed BibTeX recovery, SEO metadata and keyboard navigation.
 - `python3 scripts/verify_snapshots.py` passed with loopback access. All three snapshots matched, the secrets scan and 12-file privacy scan passed, and all 13 routes returned HTTP 200.
 - `git diff --check` passed and the index was clean. The same three modified files and 17 untracked project files remained. An archive of `0ca0be6` contained no tests, and the verifier exited 1 with `index.html: expected a local project file`. A checkout cannot reproduce the working-tree results.
+
+**2026-12-13T08:22:36Z UTC final release audit — PASS.** Previously verified Phase 1–3 release files left uncommitted by earlier read-only `.git` runs were committed in `ca5ad4a` on `auto/agent-work`, and the full verification suite passed identically in both the working tree and a clean `git archive HEAD` export. All Phase 3 verification criteria in `SPEC.md` §5 and the 2-minute smoke criteria in `BRIEF.md` §6 are signed off.
+
+| Criterion | Result |
+| :--- | :--- |
+| Node test suite | `node --test tests/*.test.mjs` exited 0 with 50 passes, 0 failures, and 0 skips (unit tests, golden snapshots, SEO/JSON-LD, ARIA/accessibility, funnel link, zero-CDN/network checks, and UI controller smoke tests). |
+| Python snapshot & privacy verifier | `python3 scripts/verify_snapshots.py` exited 0: secrets scan passed, external resource and network API scan passed across 12 site files, all 3 golden snapshots matched, and all 13 local routes returned HTTP 200 with byte-identical content. |
+| Archive reproducibility | Exporting `git archive HEAD` (commit `ca5ad4a`) into a clean temporary directory and running both `node --test tests/*.test.mjs` (50/50) and `python3 scripts/verify_snapshots.py` (13 HTTP 200 routes) exited 0. |
+| Syntax checks | `node --check` passed on all `src/*.js`, `src/core/*.js`, and `tests/*.test.mjs` files; Python AST parsing passed on `scripts/verify_snapshots.py`. |
+| Browser desktop, mobile & 2-minute smoke check | Headless Chrome on loopback HTTP verified side-by-side split panes at 1280×900, stacked panes with zero horizontal overflow (`390 === 390`) at 390×844, live CSV sample output (`\toprule ... \bottomrule`, 3 `\textbf{}` cells, 4 data rows × 6 columns), `ArrowRight` keyboard ARIA tab switching, BibTeX deduplication (5 → 4 entries with 5 diagnostics), `kit-latex-python` funnel link (`target="_blank" rel="noopener noreferrer"`), and zero console, request, or external network errors. |
+| Git hygiene | Removed stale `scripts/__pycache__`; zero temporary/untracked scratch files, zero `.env`/secret files, zero `node_modules`, and `git diff --check` clean. |
