@@ -4,12 +4,12 @@ project: tool-latex-web
 branch: auto/agent-work
 current_phase: 3
 current_status: ready
-completed_tasks: 15
+completed_tasks: 18
 total_tasks: 20
-last_completed_task: - [phase:2][tier:L2][role:review] Conduct Phase 2 audit (local HTTP server asset check + automated smoke test verification + funnel link check) and record results in REVIEW.md.
-next_task: - [ ] [phase:3][tier:L1][role:docs] Add SEO metadata (description, canonical, Open Graph, Twitter Card), embedded JSON-LD structured data (SoftwareApplication and FAQPage), and practical educational sections ("How to convert a Pandas CSV to an IEEE booktabs LaTeX table", "Clean Google Scholar BibTeX for Overleaf", and FAQ) to index.html and style them in assets/styles.css.
-last_verified_command: node --test tests/*.test.mjs && python3 scripts/verify_snapshots.py && loopback HTTP asset and Chrome smoke checks && git diff --check
-last_updated_utc: 2026-12-13T08:06:10Z
+last_completed_task: [phase:3][tier:L2][role:test] Extend scripts/verify_snapshots.py with strict zero-external-CDN, zero-network-API, and local HTTP 200 smoke checks across index.html, assets, and src modules, and verify both node --test tests/*.test.mjs and python3 scripts/verify_snapshots.py exit 0.
+next_task: - [ ] [phase:3][tier:L1][role:docs] Write comprehensive README.md documenting features, privacy architecture, local preview commands, automated tests, GitHub Pages zero-config deployment, kit-latex-python ecosystem link, and the 2-minute human smoke check checklist.
+last_verified_command: node --test tests/*.test.mjs (50 passed), python3 scripts/verify_snapshots.py (3 snapshots, secrets scan, 12 files scanned for privacy, 13 HTTP 200 routes), Python syntax check, 9 negative probes, git diff --check
+last_updated_utc: 2026-12-13T08:14:40Z
 
 ## Status Notes
 - Planning phase completed (`SPEC.md`, `TASKS.md`, `AGENTS.md`, `STATE.md`, `REVIEW.md` created).
@@ -32,4 +32,16 @@ last_updated_utc: 2026-12-13T08:06:10Z
 - Phase 1 audit signed off at 2026-12-13T07:53:08Z. Both Node runs passed all 44 tests, and the Python verifier passed all three snapshots and the secrets scan.
 - Phase 1 audit commit blocked at 2026-12-13T07:53:15Z. Git could not create `.git/index.lock` (`Operation not permitted`). The verified audit and relay updates remain in the working tree.
 - Phase 2 design assets verified at 2026-12-13T07:55:20Z. `node --test tests/*.test.mjs` passed all 44 tests; the SVG parsed as XML, CSS block/string/comment structure passed, and `git diff --check` passed.
+- HTML workspace verified at 2026-12-13T07:58:15Z. The structure, control labels, tab relationships, local assets, and funnel link passed static checks. All 44 Node tests, the snapshot and secrets checks, and `git diff --check` passed.
+- Commit blocked at 2026-12-13T07:58:22Z. Git could not create `.git/index.lock` in the read-only Git metadata directory (`Operation not permitted`). The verified HTML and relay updates remain in the working tree.
+- UI controller verified at 2026-12-13T08:01:43Z. Syntax, all 44 Node tests, the Python snapshot and secrets checks, and inline interaction checks with HTML-derived DOM doubles passed.
+- UI controller commit blocked at 2026-12-13T08:01:43Z. Git could not create .git/index.lock in the read-only Git metadata directory (Operation not permitted). The verified changes remain in the working tree.
+- UI smoke tests verified at 2026-12-13T08:03:43Z. Syntax, all 49 Node tests, and the Python snapshot and secrets checks passed.
+- UI smoke test commit blocked at 2026-12-13T08:03:51Z. Git could not create .git/index.lock (Operation not permitted). The verified changes remain in the working tree.
 - Phase 2 audit passed at 2026-12-13T08:06:10Z. All 49 Node tests, three snapshots, the secrets scan, 13 loopback HTTP URLs, and Chrome smoke checks passed.
+
+- SEO content task verified at 2026-12-13T08:07:31Z. Node suite passed all 50 tests, snapshot verifier passed all three snapshots and secrets scan, JavaScript and Python syntax checks passed, and `git diff --check` passed.
+- Commit blocked at 2026-12-13T08:08:02Z: `git add` could not create `.git/index.lock` (`Operation not permitted`). The SEO task changes are verified and remain in the working tree. Retry the scoped add and commit where Git metadata is writable.
+- Accessibility and mobile UX task verified at 2026-12-13T08:12:00Z. All 50 Node tests, three snapshots, the secrets scan, and JavaScript syntax checks passed. UI smoke coverage includes tab focus and selection, action status feedback, diagnostics announcements, labeled controls, SEO metadata, and JSON-LD matching the on-page FAQ. The headless browser layout check could not be verified in this session.
+- Accessibility task commit blocked at 2026-12-13T08:12:00Z. Git could not create `.git/index.lock` in the read-only metadata directory (`Operation not permitted`). The verified changes remain in the working tree on `auto/agent-work`.
+- Phase 3 smoke verifier passed at 2026-12-13T08:14:40Z. All 50 Node tests, three snapshots, the secrets scan, and the static scan of 12 site files passed. All 13 local routes returned HTTP 200 with matching contents. Nine isolated rejection probes passed for external resources, forbidden network APIs, and missing local imports. The HTTP check ran with sandbox approval for loopback access.
