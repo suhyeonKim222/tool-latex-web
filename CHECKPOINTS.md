@@ -35,3 +35,29 @@
   1. [ ] Git 스냅샷 비교: `git -C /Users/suhyeonkim/AI_task/tool-latex-web show --stat checkpoint/tool-latex-web-phase-1-20261213-0253`
   2. [ ] 단위 테스트 빠른 검증: `cd /Users/suhyeonkim/AI_task/tool-latex-web && pytest`
   3. [ ] 진행 상태 및 리뷰 로그 확인: `/Users/suhyeonkim/AI_task/tool-latex-web/STATE.md` · `/Users/suhyeonkim/AI_task/tool-latex-web/REVIEW.md`
+
+---
+
+## Phase 2: Split-Pane Interactive Web App & Funnel Integration 완료 체크포인트
+
+- **완료 시각 (America/Lima)**: `2026-12-13T03:06:31-05:00`
+- **Git 태그**: `checkpoint/tool-latex-web-phase-2-20261213-0306`
+- **해당 Phase 완료 태스크 (`5개`)**:
+  - [x] Create assets/favicon.svg and responsive zero-CDN design system in assets/styles.css (split-pane desktop layout, stacked mobile layout, high-contrast academic typography, monospace editors, focus indicators, and diagnostic badge styles).
+  - [x] Build semantic split-pane HTML5 workspace in index.html with privacy trust badge, ARIA tablist (CSV/TSV Table and BibTeX Cleaner), live option controls, drag-and-drop file input zone, output pane with Copy/Download actions, diagnostics panel, and non-intrusive kit-latex-python funnel callout.
+  - [x] Implement src/app.js ES Module UI controller wiring real-time CSV/BibTeX conversion, tab switching with keyboard arrow support, drag-and-drop & file picker upload, Load Sample and Clear buttons, clipboard copy with status feedback, .tex/.bib downloads, and live warning rendering.
+  - [x] Add tests/ui-smoke.test.mjs verifying index.html structure, all referenced local ES module/asset paths, ARIA tab attributes, kit-latex-python funnel link attributes, zero external CDN/fetch calls, and end-to-end sample conversion integrity, and run node --test tests/*.test.mjs.
+  - [x] Conduct Phase 2 audit (local HTTP server asset check + automated smoke test verification + funnel link check) and record results in REVIEW.md.
+- **해당 Phase 커밋 내역**:
+  - `097b683 Record Phase 2 QuickTeX audit`
+  - `75040db Add responsive QuickTeX design system`
+- **주요 생성/수정 파일**:
+  - `M REVIEW.md`
+  - `M STATE.md`
+  - `M TASKS.md`
+  - `A assets/favicon.svg`
+  - `A assets/styles.css`
+- **2분 수동 점검 체크리스트**:
+  1. [ ] Git 스냅샷 비교: `git -C /Users/suhyeonkim/AI_task/tool-latex-web show --stat checkpoint/tool-latex-web-phase-2-20261213-0306`
+  2. [ ] 단위 테스트 빠른 검증: `cd /Users/suhyeonkim/AI_task/tool-latex-web && pytest`
+  3. [ ] 진행 상태 및 리뷰 로그 확인: `/Users/suhyeonkim/AI_task/tool-latex-web/STATE.md` · `/Users/suhyeonkim/AI_task/tool-latex-web/REVIEW.md`
