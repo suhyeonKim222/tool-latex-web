@@ -1,0 +1,37 @@
+# CHECKPOINTS.md — 단계별(Phase) 비차단 점검 기록 (`tool-latex-web`)
+
+> 에이전트가 각 Phase의 마지막 태스크를 완료할 때마다 실행을 멈추지 않고 자동 기록하는 스냅샷입니다.
+
+## Phase 1: Pure CSV-to-Booktabs & BibTeX Cleaner Engines + Unit Tests 완료 체크포인트
+
+- **완료 시각 (America/Lima)**: `2026-12-13T02:53:21-05:00`
+- **Git 태그**: `checkpoint/tool-latex-web-phase-1-20261213-0253`
+- **해당 Phase 완료 태스크 (`10개`)**:
+  - [x] Create zero-dependency package.json ("type": "module", test script), .nojekyll, and base directory structure (src/core, assets, tests/fixtures/snapshots, scripts) and verify package.json validity and scaffold via node.
+  - [x] Implement src/core/latex-escape.js with deterministic single-pass LaTeX text escaping and idempotent BibTeX field special-character protection (preserving URLs/DOIs and existing escapes), plus unit tests in tests/latex-escape.test.mjs.
+  - [x] Implement src/core/csv-parser.js (RFC 4180 quoted fields, escaped quotes, auto-delimiter detection for comma/tab/semicolon, BOM/CRLF handling, ragged-row diagnostics) and src/core/numeric-cell.js (numeric/percentage/negative and mean ± sd / +/- parsing, consistent decimal rounding, tie-aware best/worst extrema detection).
+  - [x] Implement src/core/booktabs-generator.js supporting IEEE, Nature, and Minimal styles, per-column best/worst \textbf{} and optional second-best \underline{} highlighting, siunitx S-column formatting with braced headers, two-column table* toggle, and preamble package comments.
+  - [x] Implement src/core/bibtex-parser.js with a balanced-brace and quoted-value tokenizer supporting nested braces, multiline values, # concatenation, @string/@preamble/@comment blocks, and malformed-entry diagnostics.
+  - [x] Implement src/core/bibtex-cleaner.js (DOI and normalized-title deduplication keeping richest entry, AuthorYearFirstword key standardization with diacritic transliteration and collision suffixes, special-character protection, multi-mode sorting, canonical field ordering, and missing-required-field linter) and barrel exports in src/core/index.js.
+  - [x] Create realistic sample data in src/samples.js and test fixtures in tests/fixtures/ (ml-benchmark.csv, edge-cases.tsv, messy-refs.bib) covering quoted commas, mean ± sd, negative numbers, ties, nested BibTeX braces, duplicates, and missing fields.
+  - [x] Write comprehensive unit tests in tests/csv-booktabs.test.mjs and tests/bibtex-cleaner.test.mjs (>= 25 total unit tests across Phase 1 covering all edge cases) and verify 100% pass via node --test.
+  - [x] Create golden snapshots in tests/fixtures/snapshots/ (ml-benchmark-ieee.tex, ml-benchmark-nature-siunitx.tex, messy-refs-cleaned.bib), tests/snapshots.test.mjs, and scripts/verify_snapshots.py (snapshot regression + secrets safety check), and verify both node --test and python3 scripts/verify_snapshots.py pass.
+  - [x] Conduct Phase 1 audit against SPEC.md verification criteria and record test results and sign-off in REVIEW.md.
+- **해당 Phase 커밋 내역**:
+  - `92f2a8d Clean, deduplicate and lint BibTeX references and export the core engines`
+  - `ca8d208 Parse balanced BibTeX values and special blocks with malformed-entry diagnostics`
+  - `9b18fc0 Generate IEEE, Nature and Minimal booktabs tables with metric highlighting and siunitx support`
+  - `8433396 Parse delimited tables and rank numeric cells with tie-aware extrema`
+- **주요 생성/수정 파일**:
+  - `M STATE.md`
+  - `M TASKS.md`
+  - `A src/core/bibtex-cleaner.js`
+  - `A src/core/bibtex-parser.js`
+  - `A src/core/booktabs-generator.js`
+  - `A src/core/csv-parser.js`
+  - `A src/core/index.js`
+  - `A src/core/numeric-cell.js`
+- **2분 수동 점검 체크리스트**:
+  1. [ ] Git 스냅샷 비교: `git -C /Users/suhyeonkim/AI_task/tool-latex-web show --stat checkpoint/tool-latex-web-phase-1-20261213-0253`
+  2. [ ] 단위 테스트 빠른 검증: `cd /Users/suhyeonkim/AI_task/tool-latex-web && pytest`
+  3. [ ] 진행 상태 및 리뷰 로그 확인: `/Users/suhyeonkim/AI_task/tool-latex-web/STATE.md` · `/Users/suhyeonkim/AI_task/tool-latex-web/REVIEW.md`
